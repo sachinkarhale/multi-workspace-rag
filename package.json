@@ -1,0 +1,22 @@
+{
+  "name": "multi-workspace-rag",
+  "version": "1.0.0",
+  "description": "Multi-workspace document assistant: RAG + tool calling with strict tenant isolation in a shared vector store",
+  "main": "src/server.js",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "express": "^4.19.2",
+    "express-session": "^1.18.0",
+    "multer": "^1.4.5-lts.1",
+    "pdf-parse": "^1.1.1",
+    "uuid": "^14.0.1"
+  }
+}

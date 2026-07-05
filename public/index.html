@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Workspace Assistant</title>
+<link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+
+<div id="auth-screen" class="auth-screen">
+  <div class="auth-card">
+    <h1>Workspace Assistant</h1>
+    <p class="muted">RAG chat + tools, isolated per workspace.</p>
+    <form id="auth-form">
+      <input type="email" id="auth-email" placeholder="Email" required />
+      <input type="password" id="auth-password" placeholder="Password" required minlength="6" />
+      <button type="submit" id="auth-submit">Log in</button>
+    </form>
+    <p class="switch-mode">
+      <span id="auth-toggle-text">No account?</span>
+      <a href="#" id="auth-toggle">Sign up</a>
+    </p>
+    <p id="auth-error" class="error"></p>
+  </div>
+</div>
+
+<div id="app" class="app hidden">
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <strong>Workspace Assistant</strong>
+      <button id="logout-btn" class="link-btn">Log out</button>
+    </div>
+
+    <label class="section-label">Workspace</label>
+    <select id="workspace-select"></select>
+    <button id="new-workspace-btn" class="secondary-btn">+ New workspace</button>
+
+    <label class="section-label">Documents</label>
+    <div id="document-list" class="doc-list"></div>
+    <form id="upload-form">
+      <input type="file" id="file-input" accept=".txt,.md,.pdf" required />
+      <button type="submit">Upload</button>
+    </form>
+    <p id="upload-status" class="muted small"></p>
+
+    <label class="section-label">Tasks (saved by tools)</label>
+    <div id="task-list" class="doc-list"></div>
+
+    <label class="section-label">Tool call log</label>
+    <div id="toolcall-list" class="tool-log"></div>
+  </aside>
+
+  <main class="main">
+    <div id="chat-window" class="chat-window"></div>
+    <form id="chat-form" class="chat-form">
+      <input type="text" id="chat-input" placeholder="Ask something about this workspace's documents…" autocomplete="off" />
+      <button type="submit">Send</button>
+    </form>
+    <p class="hint">Try: "Save a task to follow up on this" or "Send a summary to the channel".</p>
+  </main>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>
