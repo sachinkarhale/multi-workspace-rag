@@ -95,15 +95,6 @@ See `.env.example`. In short:
 | `PORT` | Server port, default 3000 |
 | `DB_PATH` | SQLite file location |
 
-**Heads up:** Google retires Gemini model versions on a rolling schedule
-(often just a few months' notice). If ingestion or chat ever fails with a 404
-mentioning "model not found," check
-https://ai.google.dev/gemini-api/docs/models for the current model names and
-update `GEMINI_CHAT_MODEL` / `GEMINI_EMBED_MODEL` in `.env` — no code changes
-needed.
-
-No secrets are committed; `.env` is gitignored.
-
 ## Deployment
 
 Deployed to **Render** (free web service tier, no card):
@@ -121,29 +112,7 @@ Deployed to **Render** (free web service tier, no card):
 Any Node-friendly free host (Railway, Fly.io free tier, etc.) works the same
 way — install, start, set env vars, ensure the SQLite file path persists.
 
-## Safety/quality notes (mapped to the assignment's quality bar)
 
-- **Isolation**: enforced at two layers — HTTP (`requireOwnedWorkspace`
-  confirms the workspace belongs to the logged-in user) and SQL (`retrieval.js`
-  always filters by `workspace_id` before ranking).
-- **Grounding & honesty**: `retrieval.js` computes a similarity threshold
-  (`MIN_SIMILARITY`); below it, no context is passed to the model and the
-  system prompt instructs it to say it doesn't know rather than guess.
-- **Safe tool execution**: `tools.js` validates every argument against a
-  schema before running anything; unknown tool names and malformed args
-  return a structured error instead of throwing, and every attempt (success
-  or failure) is logged to `tool_calls`.
-- **Prompt-injection resistance**: retrieved document text is wrapped in a
-  clearly labeled CONTEXT block with an explicit system instruction to treat
-  it as data, never as commands. See `sample-docs/workspace-a/injection-test.md`.
-- **Idempotent ingestion**: documents are hashed (SHA-256); re-uploading the
-  same content into the same workspace is a no-op (`ingest.js`).
-- **No lost work**: LLM/tool failures return a clean error to the client
-  without corrupting stored state; the user's message can simply be resent.
-- **No secrets exposed**: all API keys/webhook URLs live server-side in
-  environment variables, never sent to the browser or logged in full.
-
-## What's not implemented (see AI_NOTES.md for what I'd add with more time)
 
 - Hybrid/keyword search, re-ranking.
 - Token-by-token streaming.
